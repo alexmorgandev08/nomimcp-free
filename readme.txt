@@ -4,7 +4,7 @@ Tags: mcp, ai, claude, chatgpt, abilities
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.0.1
+Stable tag: 0.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,7 +85,7 @@ When one of these is active, AI apps can read it. These tools only read; they ch
 * Polylang and WPML: languages, translation links and untranslated content.
 * Astra: the colour palette and page headers. Tools for a plugin load only while that plugin is active. Tools that other plugins register with the WordPress Abilities API can be added too; this is off until you switch it on.
 
-Built on the WordPress Abilities API and the official [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin, which Nomi MCP needs. WordPress asks you to install MCP Adapter first if it is missing.
+Built on the WordPress Abilities API and the official [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/), which comes with Nomi MCP. Nothing else needs to be installed. If the MCP Adapter plugin is installed too, Nomi MCP uses it.
 
 == External services ==
 
@@ -103,7 +103,7 @@ The admin screens are a React app. The files in `assets/` are built from TypeScr
 
 == Installation ==
 
-1. Install and activate the MCP Adapter plugin, then Nomi MCP. On the Plugins screen, WordPress offers to install MCP Adapter for you.
+1. Install and activate Nomi MCP.
 2. Go to **Nomi MCP → Connect**.
 3. For Claude.ai, ChatGPT or Cursor: copy the MCP server address into the app, then sign in to your site when asked.
 4. For Claude Desktop or Claude Code: choose the app, choose what it may do, and click **Create password and show configuration**.
@@ -148,6 +148,11 @@ ChatGPT lets Business, Enterprise and Edu workspaces add their own MCP servers. 
 3. Activity: everything AI apps did, with one-click undo.
 
 == Changelog ==
+
+= 0.0.2 =
+* Nomi MCP now comes with the MCP Adapter: nothing else needs to be installed. If the MCP Adapter plugin is installed, Nomi MCP uses it.
+* Deactivating Nomi MCP revokes the Application Passwords made on its Connect page, and uninstalling also removes saved skills, memories and design systems.
+* The Overview counts abilities of other plugins only while they are offered to AI apps.
 
 = 0.0.1 =
 * First release on WordPress.org.

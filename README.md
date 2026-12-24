@@ -1,7 +1,7 @@
 # Nomi MCP
 
 Source code of [Nomi MCP](https://wordpress.org/plugins/nomimcp/), the WordPress plugin that lets AI apps such as Claude,
-ChatGPT and Cursor work on a site over MCP, with every change logged and undoable. Version 0.0.1.
+ChatGPT and Cursor work on a site over MCP, with every change logged and undoable. Version 0.0.2.
 
 This repository is updated with every release. Please report problems in the
 [support forum](https://wordpress.org/support/plugin/nomimcp/).

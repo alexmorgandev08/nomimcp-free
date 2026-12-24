@@ -135,10 +135,10 @@ final class Diagnostics
                     /* translators: 1: version, 2: source */
                     __('Version %1$s, from %2$s.', 'nomimcp'),
                     (string) \NomiMCP\Mcp\Server::adapterVersion(),
-                    $official ? __('the MCP Adapter plugin', 'nomimcp') : __('a copy bundled with another plugin', 'nomimcp')
+                    $official ? __('the MCP Adapter plugin', 'nomimcp') : __('the copy that comes with Nomi MCP', 'nomimcp')
                 )
                 : \NomiMCP\Mcp\Server::adapterProblem(),
-            $ready ? '' : __('Install or update the MCP Adapter plugin.', 'nomimcp')
+            $ready ? '' : __('Update or deactivate the plugin that loads the old copy, or install the MCP Adapter plugin.', 'nomimcp')
         );
 
         return $checks;

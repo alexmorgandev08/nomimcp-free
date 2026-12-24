@@ -14,7 +14,10 @@ use WP\MCP\Infrastructure\ErrorHandling\ErrorLogMcpErrorHandler;
 use WP\MCP\Transport\HttpTransport;
 
 /**
- * Registers our MCP server on the MCP Adapter plugin and applies the policy to it.
+ * Registers our MCP server on the MCP Adapter and applies the policy to it.
+ *
+ * Nomi MCP bundles the adapter, so it works without the MCP Adapter plugin. The Jetpack autoloader shares one copy between
+ * all plugins that use it: with the MCP Adapter plugin, or another plugin with a newer copy, the newest one is loaded.
  */
 final class Server
 {
@@ -34,13 +37,16 @@ final class Server
         add_action('wp_abilities_api_categories_init', [ToolRegistry::class, 'registerCategory']);
         add_action('wp_abilities_api_init', [ToolRegistry::class, 'registerAbilities']);
 
-        // The MCP Adapter plugin is required. Another plugin can still load an older copy of it first; then AI
-        // apps cannot connect, but the rest of the plugin keeps working.
+        // A plugin that bundles an old copy outside the shared autoloader can still load it first; then AI apps
+        // cannot connect, but the rest of the plugin keeps working.
         if (!self::adapterReady()) {
             add_action('admin_notices', [self::class, 'adapterNotice']);
 
             return;
         }
+
+        // Starts the bundled adapter. When the MCP Adapter plugin is active, this returns the instance it started.
+        McpAdapter::instance();
 
         add_action('mcp_adapter_init', [self::class, 'register']);
         add_filter('mcp_adapter_tool_name', [self::class, 'toolName'], 10, 2);
@@ -72,12 +78,12 @@ final class Server
         $version = self::adapterVersion();
 
         if ($version === null) {
-            return __('Nomi MCP needs the MCP Adapter plugin. Install and activate it under Plugins → Add New.', 'nomimcp');
+            return __('The MCP Adapter that comes with Nomi MCP is missing. Reinstall Nomi MCP.', 'nomimcp');
         }
 
         return sprintf(
             /* translators: 1: version that is loaded, 2: version needed */
-            __('Nomi MCP needs MCP Adapter %2$s or newer, but version %1$s is loaded, probably by another plugin that bundles it. Update the MCP Adapter plugin, or update or deactivate the plugin that bundles the old copy.', 'nomimcp'),
+            __('Nomi MCP needs MCP Adapter %2$s or newer, but version %1$s is loaded, probably by another plugin that bundles an old copy. Update or deactivate that plugin, or install the MCP Adapter plugin.', 'nomimcp'),
             $version,
             self::ADAPTER_MIN
         );
